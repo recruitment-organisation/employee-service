@@ -1,11 +1,13 @@
 package recruitment.dev.employeeservice.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
 import lombok.*;
 import java.time.Instant;
 
 @Getter @Setter @Builder @NoArgsConstructor @AllArgsConstructor
 public class CompanyDto {
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Long id;
     @NotBlank @Size(max = 160) private String name;
     @Size(max = 180) private String slug;
@@ -16,7 +18,10 @@ public class CompanyDto {
     @Size(max = 1000) private String logoUrl;
     @Size(max = 3000) private String description;
     private boolean active;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Instant createdAt;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private Instant updatedAt;
-    private long hrCount;
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    private Long hrCount;
 }
